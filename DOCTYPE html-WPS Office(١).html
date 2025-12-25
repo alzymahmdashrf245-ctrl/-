@@ -1,0 +1,503 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الزعيم أحمد أشرف | مطور برمجيات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #334155;
+            --accent: #38bdf8;
+            --light: #f8fafc;
+            --text: #0f172a;
+            --text-light: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            margin-top: 70px;
+            display: flex;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .hero-content {
+            width: 50%;
+        }
+
+        .hero-image {
+            width: 45%;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .hero-image img {
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 100%;
+            height: auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--secondary);
+            text-align: center;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background-color: #f1f5f9;
+        }
+
+        .portfolio-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-btn {
+            padding: 0.5rem 1.5rem;
+            background: white;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .project-info p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--accent);
+            color: white;
+            font-size: 0.85rem;
+            border-radius: 20px;
+            margin-top: 0.75rem;
+        }
+
+        .project-tag.game {
+            background: #8b5cf6;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            text-align: center;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 100px;
+            }
+
+            .hero-content,
+            .hero-image {
+                width: 100%;
+                margin-bottom: 2rem;
+            }
+
+            .hero-image {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">أحمد أشرف</div>
+            <div class="nav-links">
+                <a href="#about">نبذة عني</a>
+                <a href="#portfolio">أعمالي</a>
+                <a href="#contact">تواصل معي</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>الزعيم أحمد أشرف</h1>
+                <h2>مطور برمجيات</h2>
+                <p>خبير في تطوير المواقع والألعاب</p>
+                <p>المنوفية، مصر</p>
+            </div>
+            <div class="hero-image">
+                <img src="https://i.ibb.co/M57jRqNg/generated-image-fcc7b3b0-a90d-477a-bdc7-dad06e4faa7e.png" alt="أحمد أشرف - مطور برمجيات" />
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">نبذة عني</h2>
+            <div class="about-content">
+                <p>
+                    أنا مطور برمجيات متخصص في تقديم حلول تقنية متكاملة، سواء كنت تحتاج لتطوير موقع إلكتروني أو بناء لعبة فيديو. ما يميزني هو تقديم جودة احترافية بأسعار تنافسية جداً لا تقارن بالسوق.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title">أعمالي</h2>
+            <div class="portfolio-categories">
+                <button class="category-btn active">الكل</button>
+                <button class="category-btn">تطوير المواقع</button>
+                <button class="category-btn">تطوير الألعاب</button>
+            </div>
+            <div class="projects-grid">
+                <!-- Web Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://i.ibb.co/FkdGqL5z/image.jpg" alt="موقع شركة تقنية" />
+                    </div>
+                    <div class="project-info">
+                        <h3>موقع شركة تقنية</h3>
+                        <p>موقع حديث وسريع مبني بتقنيات React وTailwindCSS</p>
+                        <span class="project-tag">تطوير المواقع</span>
+                    </div>
+                </div>
+
+                <!-- Game Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://i.ibb.co/00cHncq/images-6.jpg" alt="لعبة مغامرات 2D" />
+                    </div>
+                    <div class="project-info">
+                        <h3>لعبة مغامرات 2D</h3>
+                        <p>لعبة مغامرات تفاعلية مبنية بتقنية Unity</p>
+                        <span class="project-tag game">تطوير الألعاب</span>
+                    </div>
+                </div>
+
+                <!-- Web Project 2 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://i.ibb.co/hF803W0W/images-7.jpg" alt="منصة تعليمية" />
+                    </div>
+                    <div class="project-info">
+                        <h3>منصة تعليمية</h3>
+                        <p>منصة تعليمية كاملة مع نظام إدارة المحتوى</p>
+                        <span class="project-tag">تطوير المواقع</span>
+                    </div>
+                </div>
+
+                <!-- Game Project 2 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://i.ibb.co/ycXPVbnk/images.png" alt="لعبة ألغاز" />
+                    </div>
+                    <div class="project-info">
+                        <h3>لعبة ألغاز ذكية</h3>
+                        <p>لعبة ألغاز تعتمد على الذكاء والتفكير المنطقي</p>
+                        <span class="project-tag game">تطوير الألعاب</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">تواصل معي</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>البريد الإلكتروني</h3>
+                    <div class="contact-item">
+                        <h4>alzymahmdashrf245@gmail.com</h4>
+                        <a href="mailto:alzymahmdashrf245@gmail.com">إرسال رسالة</a>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>واتساب</h3>
+                    <div class="contact-item">
+                        <h4>01278215265</h4>
+                        <a href="https://wa.me/201278215265" target="_blank">مراسلتي على الواتساب</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 أحمد أشرف. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Portfolio category filtering (basic implementation)
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                // In a real implementation, you would filter projects here
+                // For this demo, we'll just show all projects
+            });
+        });
+    </script>
+</body>
+</html>
+
+
