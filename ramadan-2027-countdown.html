@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العد التنازلي لرمضان 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --gold: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --ok: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", sans-serif;
+      background: radial-gradient(circle at top, #1e293b, #020617 75%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: min(920px, 100%);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 12px;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      color: var(--gold);
+    }
+
+    .sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 1rem;
+    }
+
+    .target-date {
+      text-align: center;
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 14px;
+    }
+
+    .unit {
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 18px 8px;
+      text-align: center;
+    }
+
+    .value {
+      display: block;
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      line-height: 1;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .status {
+      margin-top: 22px;
+      text-align: center;
+      font-weight: 600;
+      min-height: 30px;
+    }
+
+    .status.arrived {
+      color: var(--ok);
+      font-size: 1.08rem;
+    }
+
+    @media (max-width: 640px) {
+      .countdown {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>🌙 العد التنازلي لرمضان 2027</h1>
+    <p class="sub">نسأل الله أن يبلغنا رمضان ويجعله شهر خير وبركة.</p>
+    <p class="target-date" id="target-date"></p>
+
+    <section class="countdown" aria-label="الوقت المتبقي حتى رمضان 2027">
+      <article class="unit">
+        <span class="value" id="days">0</span>
+        <span class="label">يوم</span>
+      </article>
+      <article class="unit">
+        <span class="value" id="hours">0</span>
+        <span class="label">ساعة</span>
+      </article>
+      <article class="unit">
+        <span class="value" id="minutes">0</span>
+        <span class="label">دقيقة</span>
+      </article>
+      <article class="unit">
+        <span class="value" id="seconds">0</span>
+        <span class="label">ثانية</span>
+      </article>
+    </section>
+
+    <p class="status" id="status"></p>
+  </main>
+
+  <script>
+    // تاريخ تقريبي لبداية رمضان 2027 (قد يختلف حسب الرؤية الشرعية)
+    const ramadanDate = new Date("2027-02-08T00:00:00");
+
+    const dayEl = document.getElementById("days");
+    const hourEl = document.getElementById("hours");
+    const minuteEl = document.getElementById("minutes");
+    const secondEl = document.getElementById("seconds");
+    const statusEl = document.getElementById("status");
+    const targetDateEl = document.getElementById("target-date");
+
+    targetDateEl.textContent = `التاريخ المتوقع: ${ramadanDate.toLocaleDateString("ar-EG", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    })}`;
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = ramadanDate - now;
+
+      if (diff <= 0) {
+        dayEl.textContent = 0;
+        hourEl.textContent = 0;
+        minuteEl.textContent = 0;
+        secondEl.textContent = 0;
+        statusEl.textContent = "✨ حلَّ رمضان! رمضان مبارك ✨";
+        statusEl.classList.add("arrived");
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      dayEl.textContent = days.toLocaleString("ar-EG");
+      hourEl.textContent = hours.toLocaleString("ar-EG");
+      minuteEl.textContent = minutes.toLocaleString("ar-EG");
+      secondEl.textContent = seconds.toLocaleString("ar-EG");
+
+      statusEl.textContent = "العدّاد يتحدّث كل ثانية.";
+      statusEl.classList.remove("arrived");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
